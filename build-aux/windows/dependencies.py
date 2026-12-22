@@ -18,27 +18,34 @@ def install_pacman():
         prefix = "mingw-w64-ucrt-x86_64"
         mingw_type = "ucrt64"
 
-    packages = [f"{prefix}-ca-certificates",
-                f"{prefix}-gettext-tools",
-                f"{prefix}-gobject-introspection",
-                f"{prefix}-gtk4",
-                f"{prefix}-libadwaita",
-                f"{prefix}-python-build",
-                f"{prefix}-python-cx-freeze",
-                f"{prefix}-python-gobject",
-                f"{prefix}-python-pycodestyle",
-                f"{prefix}-python-pylint",
-                f"{prefix}-python-setuptools",
-                f"{prefix}-python-wheel",
-                f"{prefix}-webp-pixbuf-loader"]
+    packages = [
+        f"{prefix}-ca-certificates",
+        f"{prefix}-gettext-tools",
+        f"{prefix}-gobject-introspection",
+        f"{prefix}-gtk4",
+        f"{prefix}-libadwaita",
+        f"{prefix}-python-build",
+        f"{prefix}-python-cx-freeze",
+        f"{prefix}-python-gobject",
+        f"{prefix}-python-pycodestyle",
+        f"{prefix}-python-pylint",
+        f"{prefix}-python-setuptools",
+        f"{prefix}-python-wheel",
+        f"{prefix}-python-pathspec",
+        f"{prefix}-webp-pixbuf-loader",
+    ]
 
     subprocess.check_call(["pacman", "--noconfirm", "-S", "--needed"] + packages)
 
-    downgrade_packages = [f"{prefix}-python-cx-freeze-8.6.4-1-any.pkg.tar.zst",
-                          f"{prefix}-python-freeze-core-0.6.1-1-any.pkg.tar.zst"]
+    downgrade_packages = [
+        f"{prefix}-python-cx-freeze-8.6.4-1-any.pkg.tar.zst",
+        f"{prefix}-python-freeze-core-0.6.1-1-any.pkg.tar.zst",
+    ]
 
     for package in downgrade_packages:
-        subprocess.check_call(["curl", "-O", f"https://repo.msys2.org/mingw/{mingw_type}/{package}"])
+        subprocess.check_call(
+            ["curl", "-O", f"https://repo.msys2.org/mingw/{mingw_type}/{package}"]
+        )
 
     subprocess.check_call(["pacman", "--noconfirm", "-U"] + downgrade_packages)
 
