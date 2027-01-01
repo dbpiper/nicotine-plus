@@ -236,7 +236,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          urpmi --auto-update
+          urpmi.update -a
           urpmi --auto fonts-ttf-dejavu gettext gtk4.0 lib64gtk-gir4.0 python3-build python3-gobject \
             python3-setuptools python3-wheel
 
@@ -265,7 +265,7 @@ jobs:
         uses: cross-platform-actions/action@db61eca8a6cb4d8310b1822dc596b86eac820d4e # v1.9.0
         with:
           operating_system: freebsd
-          version: '15.1'
+          version: '15.2'
           environment_variables: NICOTINE_NETWORK_TESTS
 
       - name: Install dependencies
