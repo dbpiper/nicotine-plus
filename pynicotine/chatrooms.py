@@ -200,6 +200,7 @@ class ChatRooms:
                 config.sections["server"]["autojoin"].remove(room_name)
 
         events.emit("remove-room", room_name)
+        core.pluginhandler.leave_chatroom_notification(room_name)
 
     def remove_all_rooms(self, is_permanent: bool = True) -> None:
         for room_name in self.joined_rooms.copy():
