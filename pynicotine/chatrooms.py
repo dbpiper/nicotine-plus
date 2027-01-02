@@ -453,6 +453,7 @@ class ChatRooms:
 
         self.server_rooms.discard(room_name)
         del self.private_rooms[room_name]
+        self.remove_room(room_name)
 
         log.add(_("You have been removed from private room %(room)s"), {"room": room_name})
 
