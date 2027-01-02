@@ -80,6 +80,7 @@ class RoomList(Dialog):
             ("=" + _("_Leave Room"), self.on_popup_leave),
             ("", None),
             ("=" + _("Delete Private Room…"), self.on_popup_delete_private_room),
+            ("=" + _("Remove Operator Privileges"), self.on_popup_cancel_room_operatorship),
             ("=" + _("Cancel Room Membership"), self.on_popup_cancel_room_membership)
         )
 
@@ -288,12 +289,14 @@ class RoomList(Dialog):
         self.popup_room_name = room_name
 
         is_owner = core.chatrooms.is_room_owner(room_name)
+        is_operator = core.chatrooms.is_room_operator(room_name)
         is_member = core.chatrooms.is_room_member(room_name)
 
         menu.actions[_("_Join Room")].set_enabled(room_name not in core.chatrooms.joined_rooms)
         menu.actions[_("_Leave Room")].set_enabled(room_name in core.chatrooms.joined_rooms)
 
         menu.actions[_("Delete Private Room…")].set_enabled(is_owner)
+        menu.actions[_("Remove Operator Privileges")].set_enabled(is_operator)
         menu.actions[_("Cancel Room Membership")].set_enabled(is_member and not is_owner)
 
     def on_popup_join(self, *_args):
@@ -333,6 +336,9 @@ class RoomList(Dialog):
             callback=self.on_popup_delete_private_room_response,
             callback_data=self.popup_room_name
         ).present()
+
+    def on_popup_cancel_room_operatorship(self, *_args):
+        core.chatrooms.request_cancel_room_operatorship(self.popup_room_name)
 
     def on_popup_cancel_room_membership(self, *_args):
         core.chatrooms.request_cancel_room_membership(self.popup_room_name)

@@ -424,6 +424,7 @@ implementations.
 | `127`  | [Branch Root](#server-code-127)                                |
 | `129`  | [Child Depth](#server-code-129) `OBSOLETE`                     |
 | `130`  | [Reset Distributed](#server-code-130)                          |
+| `132`  | [Ban User](#server-code-132) `OBSOLETE`                        |
 | `133`  | [Room Members](#server-code-133)                               |
 | `134`  | [Add Room Member](#server-code-134)                            |
 | `135`  | [Remove Room Member](#server-code-135)                         |
@@ -438,6 +439,7 @@ implementations.
 | `144`  | [Remove Room Operator](#server-code-144)                       |
 | `145`  | [Room Operatorship Granted](#server-code-145)                  |
 | `146`  | [Room Operatorship Revoked](#server-code-146)                  |
+| `147`  | [Cancel Room Operatorship](#server-code-147)                   |
 | `148`  | [Room Operators](#server-code-148)                             |
 | `149`  | [Message Users](#server-code-149)                              |
 | `150`  | [Join Global Room](#server-code-150)                           |
@@ -1098,7 +1100,7 @@ message.
 
 ### SimilarRecommendations
 
-**OBSOLETE, no longer used, server sends empty list**
+**OBSOLETE, no longer used (server sends empty list)**
 
 We send this to the server when we are adding a recommendation to our
 "My recommendations" list, and want to receive a list of similar
@@ -2033,7 +2035,7 @@ distributed network.
 
 ### ChildDepth
 
-**OBSOLETE, no longer used**
+**OBSOLETE, no longer used (still sent by Soulseek NS)**
 
 When we are a branch root in the distributed network, and receive a
 [DistribChildDepth](#distributed-code-7) message from a child peer, we
@@ -2064,6 +2066,22 @@ The server asks us to reset our distributed parent and children.
     -   *No Message*
   - Receive
     -   Empty Message
+
+
+## Server Code 132
+
+### BanUser
+
+**OBSOLETE, no longer used (still sent by Soulseek NS)**
+
+We tell the server we have banned a user.
+
+### Data Order
+
+  - Send
+    1.  **string** *username*
+  - Receive
+    -   *No Message*
 
 
 ## Server Code 133
@@ -2228,10 +2246,10 @@ password changes.
 
 ### AddRoomOperator
 
-We send this to the server to add private room operator abilities to
+We send this to the server to give private room operator privileges to
 a member.
 
-The server tells us a member received operator abilities in a private
+The server tells us a member received operator privileges in a private
 room we are in.
 
 ### Data Order
@@ -2248,10 +2266,10 @@ room we are in.
 
 ### RemoveRoomOperator
 
-We send this to the server to remove private room operator abilities
+We send this to the server to remove private room operator privileges
 from a member.
 
-The server tells us operator abilities were removed for a member in a
+The server tells us operator privileges were removed from a member in a
 private room we are in.
 
 ### Data Order
@@ -2268,7 +2286,7 @@ private room we are in.
 
 ### RoomOperatorshipGranted
 
-The server tells us we were given operator abilities in a private room
+The server tells us we were given operator privileges in a private room
 we are in.
 
 ### Data Order
@@ -2283,7 +2301,7 @@ we are in.
 
 ### RoomOperatorshipRevoked
 
-The server tells us our operator abilities were removed in a private room
+The server tells us our operator privileges were removed in a private room
 we are in.
 
 ### Data Order
@@ -2292,6 +2310,21 @@ we are in.
     -   *No Message*
   - Receive
     1.  **string** *room name*
+
+
+## Server Code 147
+
+### CancelRoomOperatorship
+
+We send this to the server to remove our own operator privileges in a
+private room.
+
+### Data Order
+
+  - Send
+    1.  **string** *room name*
+  - Receive
+    -   *No Message*
 
 
 ## Server Code 148

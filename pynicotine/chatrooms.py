@@ -14,6 +14,7 @@ from pynicotine.slskmessages import (
     AddRoomMember,
     AddRoomOperator,
     CancelRoomMembership,
+    CancelRoomOperatorship,
     CancelRoomOwnership,
     EnableRoomInvitations,
     GlobalRoomMessage,
@@ -199,6 +200,7 @@ class ChatRooms:
                 config.sections["server"]["autojoin"].remove(room_name)
 
         events.emit("remove-room", room_name)
+        core.pluginhandler.leave_chatroom_notification(room_name)
 
     def remove_all_rooms(self, is_permanent: bool = True) -> None:
         for room_name in self.joined_rooms.copy():
@@ -279,6 +281,13 @@ class ChatRooms:
             return
 
         core.send_message_to_server(CancelRoomOwnership(room_name))
+
+    def request_cancel_room_operatorship(self, room_name) -> None:
+
+        if not self.is_room_operator(room_name):
+            return
+
+        core.send_message_to_server(CancelRoomOperatorship(room_name))
 
     def request_cancel_room_membership(self, room_name) -> None:
 
@@ -445,6 +454,7 @@ class ChatRooms:
 
         self.server_rooms.discard(room_name)
         del self.private_rooms[room_name]
+        self.remove_room(room_name)
 
         log.add(_("You have been removed from private room %(room)s"), {"room": room_name})
 

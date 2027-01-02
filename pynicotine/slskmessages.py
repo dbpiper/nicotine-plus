@@ -1568,7 +1568,7 @@ class SimilarRecommendations(ServerMessage):
     containing such recommendations, asking us if we want to add our original
     recommendation or one of the similar ones instead.
 
-    OBSOLETE, no longer used, server sends empty list
+    OBSOLETE, no longer used (server sends empty list)
     """
 
     CODE = 50
@@ -2674,7 +2674,7 @@ class ChildDepth(ServerMessage):
     child depths on its own, based on branch level/root information sent by
     peers.
 
-    OBSOLETE, no longer used
+    OBSOLETE, no longer used (still sent by Soulseek NS)
     """
 
     CODE = 129
@@ -2693,6 +2693,21 @@ class ResetDistributed(ServerMessage):
     @classmethod
     def unpack(cls, _parser: MessageParser) -> Self:
         return cls()
+
+
+@dataclass(slots=True, eq=False, repr=False)
+class BanUser(ServerMessage):
+    """We tell the server we have banned a user.
+
+    OBSOLETE, no longer used (still sent by Soulseek NS)
+    """
+
+    CODE = 132
+
+    username: str
+
+    def pack(self) -> bytes:
+        return pack_string(self.username)
 
 
 @dataclass(slots=True, eq=False, repr=False)
@@ -2900,10 +2915,10 @@ class ChangePassword(ServerMessage):
 
 @dataclass(slots=True, eq=False, repr=False)
 class AddRoomOperator(ServerMessage):
-    """We send this to the server to add private room operator abilities to
+    """We send this to the server to give private room operator privileges to
     a member.
 
-    The server tells us a member received operator abilities in a private
+    The server tells us a member received operator privileges in a private
     room we are in.
     """
 
@@ -2931,10 +2946,10 @@ class AddRoomOperator(ServerMessage):
 
 @dataclass(slots=True, eq=False, repr=False)
 class RemoveRoomOperator(ServerMessage):
-    """We send this to the server to remove private room operator abilities
+    """We send this to the server to remove private room operator privileges
     from a member.
 
-    The server tells us operator abilities were removed for a member in a
+    The server tells us operator privileges were removed from a member in a
     private room we are in.
     """
 
@@ -2962,7 +2977,7 @@ class RemoveRoomOperator(ServerMessage):
 
 @dataclass(slots=True, eq=False, repr=False)
 class RoomOperatorshipGranted(ServerMessage):
-    """The server tells us we were given operator abilities in a private room
+    """The server tells us we were given operator privileges in a private room
     we are in.
     """
 
@@ -2981,7 +2996,7 @@ class RoomOperatorshipGranted(ServerMessage):
 
 @dataclass(slots=True, eq=False, repr=False)
 class RoomOperatorshipRevoked(ServerMessage):
-    """The server tells us our operator abilities were removed in a private room
+    """The server tells us our operator privileges were removed in a private room
     we are in.
     """
 
@@ -2999,6 +3014,20 @@ class RoomOperatorshipRevoked(ServerMessage):
             room_name=parser.unpack_string()
         )
         return msg
+
+
+@dataclass(slots=True, eq=False, repr=False)
+class CancelRoomOperatorship(ServerMessage):
+    """We send this to the server to remove our own operator privileges in a
+    private room.
+    """
+
+    CODE = 147
+
+    room_name: str
+
+    def pack(self) -> bytes:
+        return pack_string(self.room_name)
 
 
 @dataclass(slots=True, eq=False, repr=False)
