@@ -438,6 +438,7 @@ implementations.
 | `144`  | [Remove Room Operator](#server-code-144)                       |
 | `145`  | [Room Operatorship Granted](#server-code-145)                  |
 | `146`  | [Room Operatorship Revoked](#server-code-146)                  |
+| `147`  | [Cancel Room Operatorship](#server-code-147)                   |
 | `148`  | [Room Operators](#server-code-148)                             |
 | `149`  | [Message Users](#server-code-149)                              |
 | `150`  | [Join Global Room](#server-code-150)                           |
@@ -2228,10 +2229,10 @@ password changes.
 
 ### AddRoomOperator
 
-We send this to the server to add private room operator abilities to
+We send this to the server to give private room operator privileges to
 a member.
 
-The server tells us a member received operator abilities in a private
+The server tells us a member received operator privileges in a private
 room we are in.
 
 ### Data Order
@@ -2248,10 +2249,10 @@ room we are in.
 
 ### RemoveRoomOperator
 
-We send this to the server to remove private room operator abilities
+We send this to the server to remove private room operator privileges
 from a member.
 
-The server tells us operator abilities were removed for a member in a
+The server tells us operator privileges were removed from a member in a
 private room we are in.
 
 ### Data Order
@@ -2268,7 +2269,7 @@ private room we are in.
 
 ### RoomOperatorshipGranted
 
-The server tells us we were given operator abilities in a private room
+The server tells us we were given operator privileges in a private room
 we are in.
 
 ### Data Order
@@ -2283,7 +2284,7 @@ we are in.
 
 ### RoomOperatorshipRevoked
 
-The server tells us our operator abilities were removed in a private room
+The server tells us our operator privileges were removed in a private room
 we are in.
 
 ### Data Order
@@ -2292,6 +2293,21 @@ we are in.
     -   *No Message*
   - Receive
     1.  **string** *room name*
+
+
+## Server Code 147
+
+### CancelRoomOperatorship
+
+We send this to the server to remove our own operator privileges in a
+private room.
+
+### Data Order
+
+  - Send
+    1.  **string** *room name*
+  - Receive
+    -   *No Message*
 
 
 ## Server Code 148

@@ -14,6 +14,7 @@ from pynicotine.slskmessages import (
     AddRoomMember,
     AddRoomOperator,
     CancelRoomMembership,
+    CancelRoomOperatorship,
     CancelRoomOwnership,
     EnableRoomInvitations,
     GlobalRoomMessage,
@@ -279,6 +280,13 @@ class ChatRooms:
             return
 
         core.send_message_to_server(CancelRoomOwnership(room_name))
+
+    def request_cancel_room_operatorship(self, room_name) -> None:
+
+        if not self.is_room_operator(room_name):
+            return
+
+        core.send_message_to_server(CancelRoomOperatorship(room_name))
 
     def request_cancel_room_membership(self, room_name) -> None:
 
