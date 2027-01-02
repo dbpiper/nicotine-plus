@@ -424,6 +424,7 @@ implementations.
 | `127`  | [Branch Root](#server-code-127)                                |
 | `129`  | [Child Depth](#server-code-129) `OBSOLETE`                     |
 | `130`  | [Reset Distributed](#server-code-130)                          |
+| `132`  | [Ban User](#server-code-132) `OBSOLETE`                        |
 | `133`  | [Room Members](#server-code-133)                               |
 | `134`  | [Add Room Member](#server-code-134)                            |
 | `135`  | [Remove Room Member](#server-code-135)                         |
@@ -1099,7 +1100,7 @@ message.
 
 ### SimilarRecommendations
 
-**OBSOLETE, no longer used, server sends empty list**
+**OBSOLETE, no longer used (server sends empty list)**
 
 We send this to the server when we are adding a recommendation to our
 "My recommendations" list, and want to receive a list of similar
@@ -2034,7 +2035,7 @@ distributed network.
 
 ### ChildDepth
 
-**OBSOLETE, no longer used**
+**OBSOLETE, no longer used (still sent by Soulseek NS)**
 
 When we are a branch root in the distributed network, and receive a
 [DistribChildDepth](#distributed-code-7) message from a child peer, we
@@ -2065,6 +2066,22 @@ The server asks us to reset our distributed parent and children.
     -   *No Message*
   - Receive
     -   Empty Message
+
+
+## Server Code 132
+
+### BanUser
+
+**OBSOLETE, no longer used (still sent by Soulseek NS)**
+
+We tell the server we have banned a user.
+
+### Data Order
+
+  - Send
+    1.  **string** *username*
+  - Receive
+    -   *No Message*
 
 
 ## Server Code 133

@@ -1568,7 +1568,7 @@ class SimilarRecommendations(ServerMessage):
     containing such recommendations, asking us if we want to add our original
     recommendation or one of the similar ones instead.
 
-    OBSOLETE, no longer used, server sends empty list
+    OBSOLETE, no longer used (server sends empty list)
     """
 
     CODE = 50
@@ -2674,7 +2674,7 @@ class ChildDepth(ServerMessage):
     child depths on its own, based on branch level/root information sent by
     peers.
 
-    OBSOLETE, no longer used
+    OBSOLETE, no longer used (still sent by Soulseek NS)
     """
 
     CODE = 129
@@ -2693,6 +2693,21 @@ class ResetDistributed(ServerMessage):
     @classmethod
     def unpack(cls, _parser: MessageParser) -> Self:
         return cls()
+
+
+@dataclass(slots=True, eq=False, repr=False)
+class BanUser(ServerMessage):
+    """We tell the server we have banned a user.
+
+    OBSOLETE, no longer used (still sent by Soulseek NS)
+    """
+
+    CODE = 132
+
+    username: str
+
+    def pack(self) -> bytes:
+        return pack_string(self.username)
 
 
 @dataclass(slots=True, eq=False, repr=False)
